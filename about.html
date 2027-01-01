@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About and method · Good News</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #555555;
+  --line: #e5e5e5;
+  --accent: #052e16;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0c;
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --accent: #86efac;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 20px 0 12px;
+  border-bottom: 2px solid var(--accent);
+  font: 14px/1.4 var(--mono);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; align-self: center; }
+.brand { font-weight: 600; color: var(--text); text-decoration: none; }
+.top .date, .top .back { margin-left: auto; color: var(--muted); text-align: right; }
+.intro { margin: 16px 0 8px; color: var(--muted); }
+.story {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta { margin: 0; font: 13px/1.6 var(--mono); color: var(--muted); }
+.meta span { display: block; }
+.meta .topic { text-transform: uppercase; letter-spacing: 0.04em; }
+.meta .logo a { display: inline-block; margin-top: 6px; line-height: 0; }
+.meta .logo img { display: block; width: 60px; height: auto; }
+.story h2 { margin: 0 0 8px; font: 600 21px/1.3 var(--sans); }
+.story h2 a { color: var(--text); text-decoration: none; }
+.story h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: 16px; }
+.summary.none { color: var(--muted); font-style: italic; }
+.tag, .orig { font: 13px/1.6 var(--mono); }
+.tag { display: inline-block; margin-right: 12px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+.orig { color: var(--accent); }
+.credit { margin: 6px 0 0; font: 13px/1.6 var(--mono); color: var(--muted); }
+.quiet { margin: 24px 0; color: var(--muted); }
+footer { margin-top: 24px; padding: 16px 0 32px; font: 13px/1.6 var(--mono); color: var(--muted); }
+footer p { margin: 0 0 6px; }
+.about { display: grid; grid-template-columns: 170px 1fr; gap: 12px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.about-title { margin: 20px 0 0; font: 600 21px/1.3 var(--sans); }
+.about h2 { margin: 0; font: 600 13px/1.6 var(--mono); color: var(--muted); text-transform: uppercase; }
+.about p { margin: 0 0 10px; }
+.loop { display: block; width: 100%; min-width: 0; height: auto; margin: 0 0 12px; }
+.loop-narrow { display: none; max-width: 360px; }
+.lp-line, .lp-box { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lp-dot { fill: var(--line); stroke: var(--muted); stroke-width: 1; }
+.lp-faded { fill: var(--line); opacity: 0.6; }
+.lp-accfill { fill: var(--accent); }
+.lp-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+rect.lp-acc { stroke-width: 1.5; }
+.lp-bar { fill: var(--muted); opacity: 0.45; }
+.lp-sun { fill: #EF9F27; }
+.lp-ray { stroke: #EF9F27; stroke-width: 2; stroke-linecap: round; }
+.lp-arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lp-head { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lp-title { fill: var(--text); font: 600 14px var(--sans); }
+.lp-sub { fill: var(--muted); font: 12px var(--sans); }
+@media (max-width: 640px) {
+  .loop-wide { display: none; }
+  .loop-narrow { display: block; }
+  .story, .about { grid-template-columns: 1fr; gap: 8px; }
+  .meta, .tag, .orig, .credit, footer, .top, .about h2 { font-size: 16px; }
+  .meta span { display: inline; }
+  .meta span + span::before { content: " · "; }
+  .meta span.logo { display: block; }
+  .meta span.logo::before { content: none; }
+}
+/* About page only. Appended after style.css so the daily page CSS stays unchanged.
+   Both drawings use the lp-* rules from style.css and its 640 px breakpoint; nothing here defines
+   a new look. Every section stacks (heading above content) below 960 px and uses the same two
+   columns at 960 px and up, so drawings, the loop paragraph and the "Why this exists" text share
+   one left edge. Stacked, the drawing gets the full column: at 641 px that is 601 px for a
+   661.5-unit viewBox, so 14-unit labels render at 12.7 px. At 960 px and up the column is 666 px. */
+.about { grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 960px) {
+  .about { grid-template-columns: 170px 1fr; gap: 12px 24px; }
+}
+.loop-wide { max-width: 662px; }
+.loop-narrow { max-width: 360px; }
+.lp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Labels are 14 units. Narrow: viewBox 280 units at 280 px (320 px screen) or more is 14 px or more. */
+.lp-title, .lp-sub { font-size: 14px; }
+.about-quiet { margin-top: 12px; color: var(--muted); }
+.about-quiet .about { padding: 12px 0; }
+.about-quiet .about:last-child { border-bottom: 0; }
+.about-quiet p { font-size: 14px; }
+
+/* Removal requests: a long mailto address wraps instead of widening the page at 320 px. */
+.about a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<span class="dot" aria-hidden="true"></span>
+<span class="brand">good-news</span>
+<a class="back" href="index.html">Back to today's stories</a>
+</header>
+
+
+
+
+
+<main>
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="lp-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="lp-head" d="M1 1 L9 5 L1 9"/></marker></defs></svg>
+<h1 class="about-title">About good-news</h1>
+<section class="about">
+<h2>Why this exists</h2>
+<div>
+<p>I met friends after a long time. We sat down at a hawker centre and the news came up. We ended up talking about why many of us read less of it these days.</p>
+<p>Most of what we read is negative, and that does not encourage us to read more. The bad news that really matters to my life reaches me anyway. The rest mostly adds noise. Still, staying informed is important to us, and we felt less informed than before. It was a feeling, and I couldn't put a number on it at the time.</p>
+<p>So I made a small page for the other side: new discoveries and things that got better. I was also testing local AI models, so I combined the two and tried what small models can do on limited hardware.</p>
+</div>
+</section>
+<section class="about">
+<h2>What counts</h2>
+<div>
+<svg class="loop loop-wide" id="filter-wide" viewBox="9.25 0 661.5 290" role="img" aria-labelledby="filter-wide-title filter-wide-desc">
+<title id="filter-wide-title">What counts</title>
+<desc id="filter-wide-desc">Reading left to right, or top to bottom on a narrow screen. Input: Stories from the feeds. They pass through a filter with two outcomes. Kept, shown as On the page: Concrete good news: discoveries, achievements and improvements. Dropped, shown as Left out: Policy and funding news, advisories, previews and recaps, and repeats of the same event.</desc>
+<g transform="translate(5 0)"><g class="lp-fetch" aria-hidden="true">
+<circle class="lp-dot" cx="68" cy="56" r="5"/><circle class="lp-dot" cx="92" cy="50" r="5"/><circle class="lp-dot" cx="116" cy="58" r="5"/><circle class="lp-dot" cx="78" cy="74" r="5"/><circle class="lp-dot" cx="104" cy="70" r="5"/><circle class="lp-dot" cx="64" cy="90" r="5"/><circle class="lp-dot" cx="112" cy="94" r="5"/>
+</g></g>
+<rect class="lp-box" x="10" y="128" width="160" height="56" rx="8"/>
+<text class="lp-title" x="90" y="152" text-anchor="middle"><tspan x="90" dy="0" text-anchor="middle">Stories from</tspan> <tspan x="90" dy="18" text-anchor="middle">the feeds</tspan></text>
+<line class="lp-arrow" x1="172" y1="156" x2="198" y2="156" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<g transform="translate(10 80)"><g class="lp-filter" aria-hidden="true">
+<polygon class="lp-line" points="192,46 240,46 226,80 226,106 206,106 206,80"/>
+<circle class="lp-dot" cx="206" cy="58" r="3.5"/><circle class="lp-dot" cx="216" cy="64" r="3.5"/><circle class="lp-dot" cx="226" cy="58" r="3.5"/>
+<circle class="lp-accfill" cx="216" cy="98" r="3.5"/>
+<circle class="lp-faded" cx="252" cy="62" r="3"/><circle class="lp-faded" cx="258" cy="78" r="3"/><circle class="lp-faded" cx="248" cy="92" r="3"/>
+</g></g>
+<path class="lp-arrow" d="M282 150 L304 150 L304 86 L328 86" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<path class="lp-arrow" d="M282 164 L304 164 L304 220 L328 220" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<rect class="lp-acc" x="330" y="40" width="340" height="92" rx="8"/>
+<text class="lp-title" x="346" y="64">On the page</text>
+<text class="lp-sub" x="346" y="86"><tspan x="346" dy="0">Concrete good news: discoveries,</tspan> <tspan x="346" dy="18">achievements and improvements.</tspan></text>
+<rect class="lp-box" x="330" y="170" width="340" height="100" rx="8"/>
+<text class="lp-title" x="346" y="194">Left out</text>
+<text class="lp-sub" x="346" y="216"><tspan x="346" dy="0">Policy and funding news, advisories,</tspan> <tspan x="346" dy="18">previews and recaps, and repeats of</tspan> <tspan x="346" dy="18">the same event.</tspan></text>
+</svg>
+<svg class="loop loop-narrow" id="filter-narrow" viewBox="9.25 0 280 436" role="img" aria-labelledby="filter-narrow-title filter-narrow-desc">
+<title id="filter-narrow-title">What counts</title>
+<desc id="filter-narrow-desc">Reading left to right, or top to bottom on a narrow screen. Input: Stories from the feeds. They pass through a filter with two outcomes. Kept, shown as On the page: Concrete good news: discoveries, achievements and improvements. Dropped, shown as Left out: Policy and funding news, advisories, previews and recaps, and repeats of the same event.</desc>
+<g transform="translate(-30 -34)"><g class="lp-fetch" aria-hidden="true">
+<circle class="lp-dot" cx="68" cy="56" r="5"/><circle class="lp-dot" cx="92" cy="50" r="5"/><circle class="lp-dot" cx="116" cy="58" r="5"/><circle class="lp-dot" cx="78" cy="74" r="5"/><circle class="lp-dot" cx="104" cy="70" r="5"/><circle class="lp-dot" cx="64" cy="90" r="5"/><circle class="lp-dot" cx="112" cy="94" r="5"/>
+</g></g>
+<text class="lp-title" x="130" y="38"><tspan x="130" dy="0">Stories from</tspan> <tspan x="130" dy="18">the feeds</tspan></text>
+<line class="lp-arrow" x1="34" y1="72" x2="34" y2="102" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<g transform="translate(-182 64)"><g class="lp-filter" aria-hidden="true">
+<polygon class="lp-line" points="192,46 240,46 226,80 226,106 206,106 206,80"/>
+<circle class="lp-dot" cx="206" cy="58" r="3.5"/><circle class="lp-dot" cx="216" cy="64" r="3.5"/><circle class="lp-dot" cx="226" cy="58" r="3.5"/>
+<circle class="lp-accfill" cx="216" cy="98" r="3.5"/>
+<circle class="lp-faded" cx="252" cy="62" r="3"/><circle class="lp-faded" cx="258" cy="78" r="3"/><circle class="lp-faded" cx="248" cy="92" r="3"/>
+</g></g>
+<line class="lp-arrow" x1="34" y1="174" x2="34" y2="188" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<path class="lp-arrow" d="M84 142 L288 142 L288 360 L272 360" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<rect class="lp-acc" x="10" y="190" width="260" height="96" rx="8"/>
+<text class="lp-title" x="24" y="214">On the page</text>
+<text class="lp-sub" x="24" y="236"><tspan x="24" dy="0">Concrete good news:</tspan> <tspan x="24" dy="18">discoveries, achievements</tspan> <tspan x="24" dy="18">and improvements.</tspan></text>
+<rect class="lp-box" x="10" y="306" width="260" height="116" rx="8"/>
+<text class="lp-title" x="24" y="330">Left out</text>
+<text class="lp-sub" x="24" y="352"><tspan x="24" dy="0">Policy and funding news,</tspan> <tspan x="24" dy="18">advisories, previews and</tspan> <tspan x="24" dy="18">recaps, and repeats of the</tspan> <tspan x="24" dy="18">same event.</tspan></text>
+</svg>
+</div>
+</section>
+<section class="about">
+<h2>How it works</h2>
+<div>
+<svg class="loop loop-wide" id="loop-wide" viewBox="39.25 0 661.5 280" role="img" aria-labelledby="loop-wide-title loop-wide-desc">
+<title id="loop-wide-title">The daily loop of good-news</title>
+<desc id="loop-wide-desc">Five steps in order, repeating every 24 hours: fetch new stories, filter and clean up, summarise with a small local AI, build one new page, publish. An arrow returns from the last step to the first.</desc>
+
+<rect class="lp-box" x="40" y="128" width="104" height="56" rx="8"/>
+<text class="lp-title" x="92" y="148" text-anchor="middle">Fetch</text>
+<text class="lp-sub" x="92" y="166" text-anchor="middle">new stories</text>
+<g class="lp-fetch" aria-hidden="true">
+<circle class="lp-dot" cx="68" cy="56" r="5"/><circle class="lp-dot" cx="92" cy="50" r="5"/><circle class="lp-dot" cx="116" cy="58" r="5"/><circle class="lp-dot" cx="78" cy="74" r="5"/><circle class="lp-dot" cx="104" cy="70" r="5"/><circle class="lp-dot" cx="64" cy="90" r="5"/><circle class="lp-dot" cx="112" cy="94" r="5"/>
+</g>
+
+<rect class="lp-box" x="164" y="128" width="104" height="56" rx="8"/>
+<text class="lp-title" x="216" y="148" text-anchor="middle">Filter</text>
+<text class="lp-sub" x="216" y="166" text-anchor="middle">and clean up</text>
+<g class="lp-filter" aria-hidden="true">
+<polygon class="lp-line" points="192,46 240,46 226,80 226,106 206,106 206,80"/>
+<circle class="lp-dot" cx="206" cy="58" r="3.5"/><circle class="lp-dot" cx="216" cy="64" r="3.5"/><circle class="lp-dot" cx="226" cy="58" r="3.5"/>
+<circle class="lp-accfill" cx="216" cy="98" r="3.5"/>
+<circle class="lp-faded" cx="252" cy="62" r="3"/><circle class="lp-faded" cx="258" cy="78" r="3"/><circle class="lp-faded" cx="248" cy="92" r="3"/>
+</g>
+
+<rect class="lp-box" x="288" y="128" width="104" height="56" rx="8"/>
+<text class="lp-title" x="340" y="148" text-anchor="middle">Summarise</text>
+<text class="lp-sub" x="340" y="166" text-anchor="middle">small local AI</text>
+<g class="lp-summarise" aria-hidden="true">
+<rect class="lp-acc" x="306" y="46" width="68" height="62" rx="6"/>
+<line class="lp-acc" x1="316" y1="62" x2="364" y2="62"/><line class="lp-acc" x1="316" y1="76" x2="364" y2="76"/><line class="lp-acc" x1="316" y1="90" x2="344" y2="90"/>
+</g>
+
+<rect class="lp-box" x="412" y="128" width="104" height="56" rx="8"/>
+<text class="lp-title" x="464" y="148" text-anchor="middle">Build</text>
+<text class="lp-sub" x="464" y="166" text-anchor="middle">one new page</text>
+<g class="lp-build" aria-hidden="true">
+<rect class="lp-line" x="436" y="44" width="56" height="66" rx="4"/>
+<rect class="lp-accfill" x="444" y="52" width="40" height="8"/>
+<rect class="lp-bar" x="444" y="68" width="40" height="4"/><rect class="lp-bar" x="444" y="78" width="40" height="4"/><rect class="lp-bar" x="444" y="88" width="28" height="4"/>
+</g>
+
+<rect class="lp-box" x="536" y="128" width="104" height="56" rx="8"/>
+<text class="lp-title" x="588" y="148" text-anchor="middle">Publish</text>
+<text class="lp-sub" x="588" y="166" text-anchor="middle">ready to read</text>
+<g class="lp-publish" aria-hidden="true">
+<circle class="lp-sun" cx="588" cy="78" r="10"/>
+<line class="lp-ray" x1="588" y1="57" x2="588" y2="62"/><line class="lp-ray" x1="567" y1="78" x2="572" y2="78"/><line class="lp-ray" x1="604" y1="78" x2="609" y2="78"/><line class="lp-ray" x1="573" y1="63" x2="577" y2="67"/><line class="lp-ray" x1="603" y1="63" x2="599" y2="67"/>
+<line class="lp-line" x1="556" y1="106" x2="620" y2="106"/>
+</g>
+
+<line class="lp-arrow" x1="146" y1="156" x2="162" y2="156" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<line class="lp-arrow" x1="270" y1="156" x2="286" y2="156" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<line class="lp-arrow" x1="394" y1="156" x2="410" y2="156" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<line class="lp-arrow" x1="518" y1="156" x2="534" y2="156" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<path class="lp-arrow" d="M588 186 L588 214 L92 214 L92 190" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<text class="lp-sub" x="340" y="240" text-anchor="middle">Repeats every 24 hours</text>
+</svg>
+<svg class="loop loop-narrow" id="loop-narrow" viewBox="27.25 0 280 480" role="img" aria-labelledby="loop-narrow-title loop-narrow-desc">
+<title id="loop-narrow-title">The daily loop of good-news</title>
+<desc id="loop-narrow-desc">Five steps in order, repeating every 24 hours: fetch new stories, filter and clean up, summarise with a small local AI, build one new page, publish. An arrow returns from the last step to the first.</desc>
+
+
+<g transform="translate(-30 -34)"><g class="lp-fetch" aria-hidden="true">
+<circle class="lp-dot" cx="68" cy="56" r="5"/><circle class="lp-dot" cx="92" cy="50" r="5"/><circle class="lp-dot" cx="116" cy="58" r="5"/><circle class="lp-dot" cx="78" cy="74" r="5"/><circle class="lp-dot" cx="104" cy="70" r="5"/><circle class="lp-dot" cx="64" cy="90" r="5"/><circle class="lp-dot" cx="112" cy="94" r="5"/>
+</g></g>
+<text class="lp-title" x="130" y="40">Fetch</text>
+<text class="lp-sub" x="130" y="60">new stories</text>
+<line class="lp-arrow" x1="60" y1="80" x2="60" y2="96" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+
+
+<g transform="translate(-154 56)"><g class="lp-filter" aria-hidden="true">
+<polygon class="lp-line" points="192,46 240,46 226,80 226,106 206,106 206,80"/>
+<circle class="lp-dot" cx="206" cy="58" r="3.5"/><circle class="lp-dot" cx="216" cy="64" r="3.5"/><circle class="lp-dot" cx="226" cy="58" r="3.5"/>
+<circle class="lp-accfill" cx="216" cy="98" r="3.5"/>
+<circle class="lp-faded" cx="252" cy="62" r="3"/><circle class="lp-faded" cx="258" cy="78" r="3"/><circle class="lp-faded" cx="248" cy="92" r="3"/>
+</g></g>
+<text class="lp-title" x="130" y="130">Filter</text>
+<text class="lp-sub" x="130" y="150">and clean up</text>
+<line class="lp-arrow" x1="60" y1="170" x2="60" y2="186" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+
+
+<g transform="translate(-278 146)"><g class="lp-summarise" aria-hidden="true">
+<rect class="lp-acc" x="306" y="46" width="68" height="62" rx="6"/>
+<line class="lp-acc" x1="316" y1="62" x2="364" y2="62"/><line class="lp-acc" x1="316" y1="76" x2="364" y2="76"/><line class="lp-acc" x1="316" y1="90" x2="344" y2="90"/>
+</g></g>
+<text class="lp-title" x="130" y="220">Summarise</text>
+<text class="lp-sub" x="130" y="240">small local AI</text>
+<line class="lp-arrow" x1="60" y1="260" x2="60" y2="276" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+
+
+<g transform="translate(-402 236)"><g class="lp-build" aria-hidden="true">
+<rect class="lp-line" x="436" y="44" width="56" height="66" rx="4"/>
+<rect class="lp-accfill" x="444" y="52" width="40" height="8"/>
+<rect class="lp-bar" x="444" y="68" width="40" height="4"/><rect class="lp-bar" x="444" y="78" width="40" height="4"/><rect class="lp-bar" x="444" y="88" width="28" height="4"/>
+</g></g>
+<text class="lp-title" x="130" y="310">Build</text>
+<text class="lp-sub" x="130" y="330">one new page</text>
+<line class="lp-arrow" x1="60" y1="350" x2="60" y2="366" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+
+
+<g transform="translate(-526 326)"><g class="lp-publish" aria-hidden="true">
+<circle class="lp-sun" cx="588" cy="78" r="10"/>
+<line class="lp-ray" x1="588" y1="57" x2="588" y2="62"/><line class="lp-ray" x1="567" y1="78" x2="572" y2="78"/><line class="lp-ray" x1="604" y1="78" x2="609" y2="78"/><line class="lp-ray" x1="573" y1="63" x2="577" y2="67"/><line class="lp-ray" x1="603" y1="63" x2="599" y2="67"/>
+<line class="lp-line" x1="556" y1="106" x2="620" y2="106"/>
+</g></g>
+<text class="lp-title" x="130" y="400">Publish</text>
+<text class="lp-sub" x="130" y="420">ready to read</text>
+
+
+<path class="lp-arrow" d="M240 403 L288 403 L288 43 L246 43" marker-end="url(#lp-arrowhead)" aria-hidden="true"/>
+<text class="lp-sub" x="150" y="470" text-anchor="middle">Repeats every 24 hours</text>
+</svg>
+<p>Once a day the page picks up new stories from the public RSS feeds. It filters and cleans them up. A small AI running locally writes a short summary of each one. Then it builds one new page. Every story links to the original.</p>
+</div>
+</section>
+<div class="about-quiet">
+<section class="about">
+<h2>Sources</h2>
+<div><p><a href="https://nasa.gov" rel="noopener">NASA</a>, <a href="https://projects.research-and-innovation.ec.europa.eu/en/horizon-magazine" rel="noopener">Horizon Magazine</a>, <a href="https://www.eea.europa.eu" rel="noopener">European Environment Agency</a>, <a href="https://www.scidev.net/" rel="noopener">SciDev.Net</a></p></div>
+</section>
+<section class="about">
+<h2>Summaries and limits</h2>
+<div><p>The summaries are written by a small local AI. It can make mistakes, so read the original for the full story.</p></div>
+</section>
+<section class="about">
+<h2>Removal requests</h2>
+<div><p>For removal requests, please contact me by <a href="mailto:good-news-ai@proton.me" rel="noopener">email</a>.</p></div>
+</section>
+</div>
+</main>
+<footer>
+<p>No ads. No tracking.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good News · Sat 2 Jan 2027</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #555555;
+  --line: #e5e5e5;
+  --accent: #052e16;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0c;
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --accent: #86efac;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 20px 0 12px;
+  border-bottom: 2px solid var(--accent);
+  font: 14px/1.4 var(--mono);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; align-self: center; }
+.brand { font-weight: 600; color: var(--text); text-decoration: none; }
+.top .date, .top .back { margin-left: auto; color: var(--muted); text-align: right; }
+.intro { margin: 16px 0 8px; color: var(--muted); }
+.story {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta { margin: 0; font: 13px/1.6 var(--mono); color: var(--muted); }
+.meta span { display: block; }
+.meta .topic { text-transform: uppercase; letter-spacing: 0.04em; }
+.meta .logo a { display: inline-block; margin-top: 6px; line-height: 0; }
+.meta .logo img { display: block; width: 60px; height: auto; }
+.story h2 { margin: 0 0 8px; font: 600 21px/1.3 var(--sans); }
+.story h2 a { color: var(--text); text-decoration: none; }
+.story h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: 16px; }
+.summary.none { color: var(--muted); font-style: italic; }
+.tag, .orig { font: 13px/1.6 var(--mono); }
+.tag { display: inline-block; margin-right: 12px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+.orig { color: var(--accent); }
+.credit { margin: 6px 0 0; font: 13px/1.6 var(--mono); color: var(--muted); }
+.quiet { margin: 24px 0; color: var(--muted); }
+footer { margin-top: 24px; padding: 16px 0 32px; font: 13px/1.6 var(--mono); color: var(--muted); }
+footer p { margin: 0 0 6px; }
+.about { display: grid; grid-template-columns: 170px 1fr; gap: 12px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.about-title { margin: 20px 0 0; font: 600 21px/1.3 var(--sans); }
+.about h2 { margin: 0; font: 600 13px/1.6 var(--mono); color: var(--muted); text-transform: uppercase; }
+.about p { margin: 0 0 10px; }
+.loop { display: block; width: 100%; min-width: 0; height: auto; margin: 0 0 12px; }
+.loop-narrow { display: none; max-width: 360px; }
+.lp-line, .lp-box { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lp-dot { fill: var(--line); stroke: var(--muted); stroke-width: 1; }
+.lp-faded { fill: var(--line); opacity: 0.6; }
+.lp-accfill { fill: var(--accent); }
+.lp-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+rect.lp-acc { stroke-width: 1.5; }
+.lp-bar { fill: var(--muted); opacity: 0.45; }
+.lp-sun { fill: #EF9F27; }
+.lp-ray { stroke: #EF9F27; stroke-width: 2; stroke-linecap: round; }
+.lp-arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lp-head { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lp-title { fill: var(--text); font: 600 14px var(--sans); }
+.lp-sub { fill: var(--muted); font: 12px var(--sans); }
+@media (max-width: 640px) {
+  .loop-wide { display: none; }
+  .loop-narrow { display: block; }
+  .story, .about { grid-template-columns: 1fr; gap: 8px; }
+  .meta, .tag, .orig, .credit, footer, .top, .about h2 { font-size: 16px; }
+  .meta span { display: inline; }
+  .meta span + span::before { content: " · "; }
+  .meta span.logo { display: block; }
+  .meta span.logo::before { content: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<span class="dot" aria-hidden="true"></span>
+<span class="brand">good-news</span>
+<time class="date" datetime="2027-01-02">Sat 2 Jan 2027</time>
+</header>
+<p class="intro">Daily good news from science and the environment.</p>
+<main>
+
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-31">31 Dec</time></span><span class="topic">Science</span><span class="source"><a href="https://nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards" rel="noopener">2026 NASA Engineering &amp; Safety Center Honor Awards</a></h2>
+
+<p class="summary">Janelle L. Coutts and Susana P. Douglas and Dr. Jessica A. Gaskin are receiving awards for their leadership and innovation.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-30">30 Dec</time></span><span class="topic">Space station</span><span class="source"><a href="https://nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality" rel="noopener">Astronauts Complete Spacewalk, Restore Station Cooling Functionality</a></h2>
+
+<p class="summary">Astronauts completed a spacewalk to restore station cooling functionality.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-30">30 Dec</time></span><span class="topic">Mars</span><span class="source"><a href="https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield" rel="noopener">NASA Builds SkyFall Mission’s Heat Shield</a></h2>
+
+<p class="summary">NASA is building a planetary thermal protection system to shield the exterior and three helicopters inside a capsule from the intense heat of entry into Mars.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield" rel="noopener">Original at science.nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-28">28 Dec</time></span><span class="topic">Stars and galaxies</span><span class="source"><a href="https://nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light" rel="noopener">Webb Telescope Brings Hidden Stars to Light</a></h2>
+
+<p class="summary">The James Webb Space Telescope has brought a star cluster in the Small Magellanic Cloud to light.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-25">25 Dec</time></span><span class="topic">Space station</span><span class="source"><a href="https://nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs" rel="noopener">Astronauts Complete First Spacewalk for Thermal Repairs</a></h2>
+
+<p class="summary">Astronauts completed a spacewalk for thermal repairs.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-24">24 Dec</time></span><span class="topic">Exoplanets</span><span class="source"><a href="https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere" rel="noopener">NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere</a></h2>
+
+<p class="summary">Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star&#39;s magnetic field.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere" rel="noopener">Original at science.nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-24">24 Dec</time></span><span class="topic">Mars</span><span class="source"><a href="https://nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission" rel="noopener">NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission</a></h2>
+
+<p class="summary">NASA&#39;s Curiosity rover broke the record for the longest-operating mission on the Martian surface. The rover has operated for 5,112 Martian days since landing in Gale Crater in 2012.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-23">23 Dec</time></span><span class="topic">Technology</span><span class="source"><a href="https://nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch" rel="noopener">LOXSAT Launches to Advance Cryogenic Technologies in Space</a></h2>
+
+<p class="summary">LOXSAT payload successfully lifted off at 12:16 a.m. EST Wednesday, Dec. 23, beginning a mission to advance technologies for storing and transferring cryogenic propellants in space.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch" rel="noopener">Original at nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-23">23 Dec</time></span><span class="topic">Science</span><span class="source"><a href="https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again" rel="noopener">NASA’s Voyager 1 Returns Science Data to Earth Again</a></h2>
+
+<p class="summary">Voyager 1 is returning science data to Earth again. The spacecraft began transmitting data from its science instruments on December 17.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again" rel="noopener">Original at science.nasa.gov</a>
+
+
+</div>
+</article>
+
+<article class="story">
+<p class="meta"><span><time datetime="2026-12-23">23 Dec</time></span><span class="topic">Exoplanets</span><span class="source"><a href="https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal" rel="noopener">NASA</a></span></p>
+<div>
+<h2><a href="https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal" rel="noopener">NASA’s Roman Coronagraph Achieves Key Goal</a></h2>
+
+<p class="summary">The Coronagraph Instrument on the Nancy Grace Roman Space Telescope has blocked the light from a star by a factor of more than 10 million, surpassing the minimum level required.</p>
+<span class="tag">AI summary</span>
+
+<a class="orig" href="https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal" rel="noopener">Original at science.nasa.gov</a>
+
+
+</div>
+</article>
+
+
+</main>
+<footer>
+<p>Summaries are written by AI and can contain mistakes. Read the original for the full story.</p>
+<p>No ads. No tracking. <a href="about.html">About and method</a></p>
+</footer>
+</div>
+</body>
+</html>
